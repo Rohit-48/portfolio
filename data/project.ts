@@ -93,6 +93,49 @@ npm run registry   # regenerate public/r/*.json only
 \`\`\``,
   },
   {
+    slug: 'jjk-news-times',
+    title: 'JUJUTSU CHRONICLE',
+    description:
+      "A Jujutsu Kaisen news site styled like a vintage broadsheet newspaper: masthead, breaking-news ticker, drop caps and an editor's seal, covering Culling Game and anime updates.",
+    tags: ['REACT', 'VITE', 'TYPESCRIPT', 'GSAP', 'EDITORIAL'],
+    status: 'wip',
+    year: 2026,
+    githubUrl: 'https://github.com/Rohit-48/JJK-News-Times',
+    featured: true,
+    pinned: 3,
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GSAP'],
+    imageUrl: '/images/projects/jjk-news-times.webp',
+    content: `## What It Is
+
+Jujutsu Chronicle is a fan news site for Jujutsu Kaisen, designed as a printed broadsheet from the "Tokyo Prefectural Jujutsu High Press Office". Anime, manga and event news is laid out with the typography and furniture of a real newspaper.
+
+## Core Features
+
+- **Newspaper Layout** - masthead with kanji seals, issue line, multi-column body copy and drop caps
+- **Breaking News Ticker** - a scrolling wire of the latest headlines
+- **Front Page And Archive** - lead story, "also breaking" sidebar and a full article archive
+- **Article Pages** - each story gets its own routed page
+- **Editor's Seal** - rumours are flagged as unconfirmed unless there is an official source
+- **JSON-Driven Content** - stories load from a single news.json file
+
+## Stack
+
+- **React 19 + TypeScript** - UI and pages
+- **React Router** - front page, archive and article routes
+- **Vite** - dev server and build
+- **Tailwind CSS v4** - styling
+- **GSAP + Framer Motion** - ticker and page animation
+- **Ouroboros** - display typeface for the masthead
+
+## Run Commands
+
+\`\`\`bash
+bun install
+bun run dev
+bun run build
+\`\`\``,
+  },
+  {
     slug: 'hubeee',
     title: 'DEVHUB',
     description:
