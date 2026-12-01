@@ -2,6 +2,97 @@ import type { Project } from '@/types/project'
 
 export const projects: Project[] = [
   {
+    slug: 'yeet-ui',
+    title: 'YEET/UI',
+    description:
+      'A loud, GSAP-animated component library for plain HTML: chunky ink borders, hard shadows and buttery motion. Plain classes plus one yeet.init() call, no framework needed.',
+    tags: ['GSAP', 'VANILLA JS', 'CSS', 'UI LIBRARY', 'WEB AUDIO'],
+    status: 'live',
+    year: 2026,
+    githubUrl: 'https://github.com/Rohit-48/Yeet-UI',
+    liveUrl: 'https://yeet-ui.vercel.app',
+    featured: true,
+    pinned: 1,
+    stack: ['JavaScript', 'GSAP', 'CSS', 'Vite', 'Web Audio API'],
+    imageUrl: '/images/projects/yeet-ui.png',
+    content: `## What It Is
+
+yeet/ui is an in-house component library with loud colors, chunky ink borders, hard offset shadows and smooth GSAP motion. Components are plain HTML classes and \`data-*\` attributes wired up by one \`yeet.init()\` call, so it drops into plain HTML, React, Vue, Astro or anything else that renders HTML.
+
+## Core Features
+
+- **24 Components** - from buttons, tabs and modals to a working tape recorder, a POS receipt machine and a mechanical keyboard
+- **No Build Step** - CSS classes, data attributes and a single init call
+- **Synthesized Sound** - every click, beep and printer buzz is generated with the Web Audio API, so there are no audio files to ship
+- **Showcase Site** - five pages with live demos, copy-paste code, API tables, design tokens, a theme remixer and ⌘K search
+- **Accessible Motion** - respects prefers-reduced-motion everywhere
+
+## The Headliners
+
+- **Keyboard** - a 65% mechanical keyboard that mirrors real keypresses, plays thock, clicky or creamy switch sounds and shows live WPM
+- **Receipt Machine** - a POS terminal that beeps items in, runs a fingerprint scan and prints a receipt line by line before tearing it off
+- **Field Recorder** - a tape recorder component with a blueprint sheet
+
+## Stack
+
+- **GSAP 3** - ScrollTrigger, Flip, Draggable and Inertia
+- **Vanilla JS** - behaviours and the yeet.init() API
+- **CSS Custom Properties** - design tokens and theming
+- **Vite** - dev server and production build
+- **Web Audio API** - the synthesized sound kit
+
+## Run Commands
+
+\`\`\`bash
+npm install
+npm run dev     # showcase site at http://localhost:5173
+npm run build   # production build to dist/
+\`\`\``,
+  },
+  {
+    slug: 'kanso',
+    title: 'KANSO UI',
+    description:
+      'Minimal, accessible React components you copy into your app and own. Built with Tailwind CSS v4 and Radix, served in the shadcn registry format.',
+    tags: ['REACT', 'NEXT.JS', 'TAILWIND', 'RADIX', 'SHADCN'],
+    status: 'live',
+    year: 2026,
+    githubUrl: 'https://github.com/Rohit-48/Kanso',
+    liveUrl: 'https://konsa.rohitxyz.me',
+    featured: true,
+    pinned: 2,
+    stack: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Radix UI'],
+    imageUrl: '/images/projects/kanso.png',
+    content: `## What It Is
+
+Kanso UI is a set of minimal, accessible React components that you copy into your app and own. Each component is published in the shadcn registry format, so it can be added with one CLI command and then edited freely.
+
+## Core Features
+
+- **Copy And Own** - components live in your codebase, not in a dependency
+- **One-Command Install** - every component is served as registry JSON for the shadcn CLI
+- **Accessible By Default** - built on Radix primitives
+- **Docs That Generate Themselves** - the docs page, sidebar link, search entry and registry JSON all come from one metadata entry
+- **Blocks And Themes** - larger compositions plus switchable themes
+
+## Stack
+
+- **Next.js 16 + React 19** - documentation site
+- **Tailwind CSS v4** - styling
+- **Radix UI** - accessible primitives
+- **Shiki** - code highlighting in the docs
+- **shadcn registry** - distribution format
+
+## Run Commands
+
+\`\`\`bash
+npm install
+npm run dev        # http://localhost:3000 (rebuilds the registry first)
+npm run build      # registry + production build
+npm run registry   # regenerate public/r/*.json only
+\`\`\``,
+  },
+  {
     slug: 'hubeee',
     title: 'DEVHUB',
     description:

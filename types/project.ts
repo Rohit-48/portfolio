@@ -16,4 +16,6 @@ export type Project = {
   content: string
   /** Card / modal preview image (path under public/) */
   imageUrl: string
+  /** Pin to the top of every list; lower numbers come first */
+  pinned?: number
 }
