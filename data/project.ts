@@ -220,62 +220,6 @@ npm run start
 \`\`\``,
   },
   {
-    slug: 'cyberpunk-components-library',
-    title: 'CYBERPUNK COMPONENTS LIBRARY',
-    description:
-      'A library of cyberpunk-themed UI components built with Next.js and TypeScript.',
-    tags: ['NEXT.JS', 'TYPESCRIPT', 'REACT', 'TAILWIND'],
-    status: 'wip',
-    year: 2026,
-    githubUrl: 'https://github.com/Rohit-48/Cyberpunk-Components-Library',
-    liveUrl: 'https://cyberpunk-components-library.vercel.app/',
-    featured: true,
-    stack: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
-    imageUrl: '/Projects/cyberCompo.png',
-    content: `## What It Is
-
-A collection of cyberpunk-themed UI components for modern web apps. Every component follows a neon aesthetic while remaining functional and accessible.
-
-## Components
-
-- **Cyberpunk Button** - glowing borders, hover pulse effects, multiple variants
-- **Cyberpunk Input** - styled text inputs with neon focus states
-- **Cyberpunk Select** - custom dropdown with themed styling
-- **Cyberpunk Checkbox** - toggle-style with glow effects
-- **Cyberpunk Radio** - radio buttons with neon ring indicators
-
-## Stack
-
-Built with Next.js and TypeScript, styled entirely with Tailwind CSS. Designed to drop into any React project with minimal config.`,
-  },
-  {
-    slug: 't-browsee',
-    title: 'T-BROWSEE',
-    description:
-      'A command-line searching tool built with Rust, Actix-web, and Tokio.',
-    tags: ['RUST', 'ACTIX-WEB', 'TOKIO', 'CLI'],
-    status: 'wip',
-    year: 2026,
-    githubUrl: 'https://github.com/Rohit-48/T-Browsee',
-    featured: true,
-    stack: ['Rust', 'Clap', 'Tokio', 'Actix-web'],
-    imageUrl: '/Projects/t-browsee.png',
-    content: `## The Problem
-
-Context switching between terminal and browser kills developer flow.
-
-## The Solution
-
-T-Browsee lets you search directly from your terminal. Run a command, get answers, stay in flow.
-
-## Architecture
-
-- **Rust** - startup under 10ms, zero runtime overhead
-- **Clap** - ergonomic argument parsing
-- **Tokio** - non-blocking HTTP requests
-- **Actix-web** - production-grade HTTP client`,
-  },
-  {
     slug: 'cyberdeck',
     title: 'CYBERDECK',
     description:
