@@ -98,9 +98,10 @@ npm run registry   # regenerate public/r/*.json only
     description:
       "A Jujutsu Kaisen news site styled like a vintage broadsheet newspaper: masthead, breaking-news ticker, drop caps and an editor's seal, covering Culling Game and anime updates.",
     tags: ['REACT', 'VITE', 'TYPESCRIPT', 'GSAP', 'EDITORIAL'],
-    status: 'wip',
+    status: 'live',
     year: 2026,
     githubUrl: 'https://github.com/Rohit-48/JJK-News-Times',
+    liveUrl: 'https://jjknews.netlify.app',
     featured: true,
     pinned: 3,
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GSAP'],
