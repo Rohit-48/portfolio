@@ -8,6 +8,7 @@ import { gsap, useGSAP, MOTION_OK, MOTION_REDUCED } from '@/lib/gsap'
 import { SectionHeader } from './retro/SectionHeader'
 import { Modal } from './retro/Modal'
 import { cn } from '@/lib/utils'
+import posthog from 'posthog-js'
 
 const tilts = ['-rotate-2', 'rotate-2', 'rotate-1', '-rotate-1']
 const pins = ['bg-pink', 'bg-lime', 'bg-cyan', 'bg-sun']
@@ -87,7 +88,12 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
                 <div data-photo-inner className="h-full">
                   <button
                     type="button"
-                    onClick={() => setSelected(item)}
+                    onClick={() => {
+                      setSelected(item)
+                      posthog.capture('gallery_item_opened', {
+                        category: item.category,
+                      })
+                    }}
                     aria-label={`Open ${item.title}`}
                     className={cn(
                       'group border-ink bg-paper shadow-hard hover:shadow-hard-lg focus-visible:ring-hotpink relative block h-full w-full rounded-sm border-[3px] p-2 pb-9 text-left transition-all duration-300 hover:z-10 hover:scale-[1.03] hover:rotate-0 focus-visible:ring-4 focus-visible:outline-none',

@@ -10,6 +10,7 @@ import { Reveal } from './anim/Reveal'
 import { Magnetic } from './anim/Magnetic'
 import { SectionHeader } from './retro/SectionHeader'
 import { RetroWindow } from './retro/RetroWindow'
+import posthog from 'posthog-js'
 
 const featured = [
   {
@@ -58,6 +59,11 @@ export const Connect = () => {
                 href={f.href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
+                onClick={() =>
+                  posthog.capture('contact_link_clicked', {
+                    channel: f.label.toLowerCase().replaceAll(' ', '_'),
+                  })
+                }
                 className={`group border-ink shadow-hard hover:shadow-hard-lg relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-2xl border-[3px] p-5 transition-shadow duration-200 md:p-6 ${f.bg}`}
               >
                 <div className="flex min-w-0 items-center gap-4">
@@ -100,6 +106,11 @@ export const Connect = () => {
                     href={item.href}
                     target={external ? '_blank' : undefined}
                     rel={external ? 'noopener noreferrer' : undefined}
+                    onClick={() =>
+                      posthog.capture('contact_link_clicked', {
+                        channel: item.label.toLowerCase().replaceAll(' ', '_'),
+                      })
+                    }
                     className="group border-ink/15 bg-cream hover:border-ink hover:bg-paper hover:shadow-hard-sm flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1"
                   >
                     <span

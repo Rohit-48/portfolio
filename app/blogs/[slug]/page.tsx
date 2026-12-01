@@ -313,7 +313,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               Share this post
             </p>
             <div className="mt-3">
-              <ShareButton title={post.title} />
+              <ShareButton title={post.title} postSlug={slug} />
             </div>
           </div>
 

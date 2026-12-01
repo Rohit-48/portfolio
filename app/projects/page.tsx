@@ -9,6 +9,7 @@ import ProjectCard from '../components/ProjectCard'
 import { Reveal } from '../components/anim/Reveal'
 import { SectionHeader } from '../components/retro/SectionHeader'
 import { cn } from '@/lib/utils'
+import posthog from 'posthog-js'
 
 const sortedProjects = sortProjects(projects)
 const filters = [
@@ -48,7 +49,12 @@ export default function Projects() {
               <button
                 key={f.key}
                 type="button"
-                onClick={() => setFilter(f.key)}
+                onClick={() => {
+                  setFilter(f.key)
+                  posthog.capture('project_filter_selected', {
+                    filter: f.key,
+                  })
+                }}
                 aria-pressed={filter === f.key}
                 className={cn(
                   'rounded-lg px-3 py-1.5 font-mono text-xs font-bold uppercase transition-all',

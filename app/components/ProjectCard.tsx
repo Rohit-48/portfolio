@@ -10,6 +10,7 @@ import {
   Hammer,
 } from 'lucide-react'
 import type { Project } from '@/types/project'
+import posthog from 'posthog-js'
 import { Tilt } from './anim/Tilt'
 import { cn } from '@/lib/utils'
 
@@ -37,11 +38,19 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const bar = bars[index % bars.length]
 
+  const handleOpen = () => {
+    posthog.capture('project_details_opened', {
+      project_slug: project.slug,
+      project_status: project.status,
+    })
+    onClick()
+  }
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
-      onClick()
+      handleOpen()
     }
   }
 
@@ -50,7 +59,7 @@ export default function ProjectCard({
       <div
         role="button"
         tabIndex={0}
-        onClick={onClick}
+        onClick={handleOpen}
         onKeyDown={onKeyDown}
         aria-label={`Open details for ${project.title}`}
         className="group border-ink bg-paper shadow-hard hover:shadow-hard-lg focus-visible:ring-hotpink flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border-[3px] transition-shadow duration-300 outline-none focus-visible:ring-4"
@@ -117,7 +126,13 @@ export default function ProjectCard({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  posthog.capture('project_external_link_clicked', {
+                    project_slug: project.slug,
+                    destination: 'source_code',
+                  })
+                }}
                 aria-label={`${project.title} source on GitHub`}
                 className="border-ink bg-paper shadow-hard-sm hover:bg-sun rounded-lg border-2 p-1.5 transition-transform duration-200 hover:-translate-y-0.5 hover:rotate-6"
               >
@@ -129,7 +144,13 @@ export default function ProjectCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  posthog.capture('project_external_link_clicked', {
+                    project_slug: project.slug,
+                    destination: 'live_site',
+                  })
+                }}
                 aria-label={`${project.title} live site`}
                 className="border-ink bg-paper shadow-hard-sm hover:bg-lime rounded-lg border-2 p-1.5 transition-transform duration-200 hover:-translate-y-0.5 hover:-rotate-6"
               >

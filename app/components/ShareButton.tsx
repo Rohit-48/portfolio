@@ -2,8 +2,15 @@
 
 import { useMemo, useState } from 'react'
 import { Share2, Copy, Check } from 'lucide-react'
+import posthog from 'posthog-js'
 
-export function ShareButton({ title }: { title: string }) {
+export function ShareButton({
+  title,
+  postSlug,
+}: {
+  title: string
+  postSlug: string
+}) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle')
 
   const url = useMemo(() => {
@@ -17,11 +24,19 @@ export function ShareButton({ title }: { title: string }) {
     try {
       if (navigator.share) {
         await navigator.share({ title, url })
+        posthog.capture('blog_shared', {
+          post_slug: postSlug,
+          method: 'native_share',
+        })
         return
       }
 
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url || window.location.href)
+        posthog.capture('blog_shared', {
+          post_slug: postSlug,
+          method: 'clipboard',
+        })
         setStatus('copied')
         window.setTimeout(() => setStatus('idle'), 1200)
         return
@@ -38,6 +53,10 @@ export function ShareButton({ title }: { title: string }) {
       const ok = document.execCommand('copy')
       document.body.removeChild(textArea)
       if (ok) {
+        posthog.capture('blog_shared', {
+          post_slug: postSlug,
+          method: 'legacy_clipboard',
+        })
         setStatus('copied')
         window.setTimeout(() => setStatus('idle'), 1200)
       } else {

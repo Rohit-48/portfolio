@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Project } from '@/types/project'
 import { CheckCircle2, ExternalLink, Github, Hammer, X } from 'lucide-react'
 import { Modal } from './retro/Modal'
+import posthog from 'posthog-js'
 
 interface FloatingWindowProps {
   selectedProject: Project | null
@@ -245,6 +246,12 @@ export default function FloatingWindow({
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      posthog.capture('project_external_link_clicked', {
+                        project_slug: selectedProject.slug,
+                        destination: 'source_code',
+                      })
+                    }
                     className="border-ink bg-ink text-cream shadow-hard flex items-center justify-center gap-2.5 rounded-xl border-[3px] px-4 py-3 font-mono text-xs font-bold uppercase transition-transform hover:-translate-y-1 hover:-rotate-1"
                   >
                     <Github size={16} />
@@ -256,6 +263,12 @@ export default function FloatingWindow({
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      posthog.capture('project_external_link_clicked', {
+                        project_slug: selectedProject.slug,
+                        destination: 'live_site',
+                      })
+                    }
                     className="border-ink bg-lime shadow-hard flex items-center justify-center gap-2.5 rounded-xl border-[3px] px-4 py-3 font-mono text-xs font-bold uppercase transition-transform hover:-translate-y-1 hover:rotate-1"
                   >
                     <ExternalLink size={16} />

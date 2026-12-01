@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from './anim/Reveal'
 import { SectionHeader } from './retro/SectionHeader'
 import { formatDate } from '@/lib/utils'
+import posthog from 'posthog-js'
 
 export interface BlogSummary {
   slug: string
@@ -33,6 +34,9 @@ export function BlogsList({ posts }: { posts: BlogSummary[] }) {
             <Link
               key={post.slug}
               href={`/blogs/${post.slug}`}
+              onClick={() =>
+                posthog.capture('blog_post_opened', { post_slug: post.slug })
+              }
               className="group border-ink bg-paper shadow-hard hover:shadow-hard-lg relative grid gap-4 rounded-2xl border-[3px] p-5 transition-all duration-300 hover:-translate-y-1 hover:-rotate-[0.6deg] md:grid-cols-[120px_minmax(0,1fr)_auto] md:items-center md:p-6"
             >
               {/* date stamp */}

@@ -7,6 +7,7 @@ import { gsap, useGSAP, SplitText, MOTION_REDUCED } from '@/lib/gsap'
 import { RetroWindow } from '../retro/RetroWindow'
 import { Sticker } from '../retro/Sticker'
 import { RetroButton } from '../retro/Button'
+import posthog from 'posthog-js'
 
 const roles = [
   'web engineer',
@@ -222,7 +223,11 @@ export function Hero() {
             className="mt-7 flex flex-wrap items-center gap-4"
             data-hero-fade
           >
-            <RetroButton href="/documents/uResume.pdf" tone="bg-sun">
+            <RetroButton
+              href="/documents/uResume.pdf"
+              tone="bg-sun"
+              onClick={() => posthog.capture('resume_downloaded')}
+            >
               Resume
               <ArrowUpRight
                 size={16}
