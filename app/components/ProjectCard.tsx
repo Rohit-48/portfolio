@@ -76,7 +76,7 @@ export default function ProjectCard({
         <div
           className={cn(
             'border-ink bg-lilac relative overflow-hidden border-b-[3px]',
-            isHero ? 'h-56 md:h-72' : 'h-44',
+            isHero ? 'h-56 md:h-72' : 'h-36 sm:h-44',
           )}
         >
           <Image
@@ -145,7 +145,7 @@ export default function ProjectCard({
         </div>
 
         {/* body */}
-        <div className="flex flex-1 flex-col p-4">
+        <div className="flex flex-1 flex-col p-3.5 sm:p-4">
           <div className="flex items-start justify-between gap-3">
             <h3
               className={cn(
@@ -170,7 +170,7 @@ export default function ProjectCard({
             {project.description}
           </p>
 
-          <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-3 sm:pt-4">
             {project.stack.slice(0, isHero ? 5 : 3).map((tech, i) => (
               <span
                 key={tech}

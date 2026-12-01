@@ -13,6 +13,7 @@ export function RetroButton({
   tone = 'bg-sun',
   className,
   external,
+  fullOnMobile = false,
   ...rest
 }: {
   href: string
@@ -20,11 +21,18 @@ export function RetroButton({
   tone?: string
   className?: string
   external?: boolean
+  /** stretch to fill its container below the sm breakpoint */
+  fullOnMobile?: boolean
 } & Omit<ComponentProps<'a'>, 'href' | 'className' | 'children'>) {
   const isExternal = external ?? /^(https?:|mailto:|\/documents\/)/.test(href)
-  const cls = cn(base, tone, className)
+  const cls = cn(
+    base,
+    tone,
+    fullOnMobile && 'w-full justify-center sm:w-auto',
+    className,
+  )
   return (
-    <Magnetic>
+    <Magnetic className={fullOnMobile ? 'block sm:inline-block' : undefined}>
       {isExternal ? (
         <a
           href={href}

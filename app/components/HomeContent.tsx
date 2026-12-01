@@ -9,10 +9,10 @@ import { sortProjects } from '@/lib/projects'
 import SpotifyNowPlaying from './SpotifyNowPlaying'
 import LocalTime from './LocalTime'
 import FloatingWindow from './FloatingWindow'
-import ProjectCard from './ProjectCard'
 import { Connect } from './Connect'
 import { Hero } from './home/Hero'
 import { Skills } from './home/Skills'
+import { ProjectList } from './home/ProjectList'
 import { Marquee } from './anim/Marquee'
 import { Reveal } from './anim/Reveal'
 import { SectionHeader } from './retro/SectionHeader'
@@ -28,7 +28,7 @@ export default function HomeContent() {
       <Hero />
 
       {/* tilted skills ticker — breaks out of the container edge to edge */}
-      <div className="border-ink bg-ink text-cream relative left-1/2 mt-16 w-screen -translate-x-1/2 -rotate-2 border-y-[3px] py-3 md:mt-24">
+      <div className="border-ink bg-ink text-cream relative left-1/2 mt-14 w-screen -translate-x-1/2 -rotate-2 border-y-[3px] py-3 md:mt-24">
         <Marquee speed={70}>
           {skillshowcase.map(({ icon: Icon, label }) => (
             <span
@@ -44,7 +44,7 @@ export default function HomeContent() {
       </div>
 
       {/* Projects */}
-      <section className="mt-20 md:mt-28" aria-labelledby="projects-heading">
+      <section className="mt-16 md:mt-28">
         <SectionHeader
           index="01"
           title="Projects"
@@ -56,32 +56,13 @@ export default function HomeContent() {
             </RetroButton>
           }
         />
-        <Reveal
-          stagger={0.1}
-          y={60}
-          rotate={2}
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {homeProjects.map((project, index) => (
-            <div
-              key={project.slug}
-              className={
-                index === 0 ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''
-              }
-            >
-              <ProjectCard
-                project={project}
-                index={index}
-                isHero={index === 0}
-                onClick={() => setSelectedProject(project)}
-              />
-            </div>
-          ))}
+        <Reveal y={50} rotate={-1}>
+          <ProjectList projects={homeProjects} onSelect={setSelectedProject} />
         </Reveal>
       </section>
 
       {/* Skills */}
-      <section className="mt-24 md:mt-32">
+      <section className="mt-16 md:mt-32">
         <SectionHeader
           index="02"
           title="Toolbox"
@@ -92,12 +73,12 @@ export default function HomeContent() {
       </section>
 
       {/* Connect */}
-      <section className="mt-24 md:mt-32">
+      <section className="mt-16 md:mt-32">
         <Connect />
       </section>
 
       {/* Live status */}
-      <section className="mt-24 md:mt-32">
+      <section className="mt-16 md:mt-32">
         <SectionHeader
           index="04"
           title="Right now"

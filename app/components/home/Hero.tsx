@@ -152,14 +152,14 @@ export function Hero() {
   return (
     <section
       ref={root}
-      className="relative grid grid-cols-1 items-center gap-10 pt-4 md:grid-cols-[1.25fr_1fr] md:gap-8 md:pt-10"
+      className="relative grid grid-cols-1 items-center gap-12 pt-2 md:grid-cols-[1.25fr_1fr] md:gap-8 md:pt-10"
     >
       {/* Intro window */}
       <div data-hero data-reveal="" data-hero-window>
         <RetroWindow
           title="hello_world.txt"
           bar="bg-pink"
-          bodyClassName="p-6 md:p-8"
+          bodyClassName="p-5 sm:p-6 md:p-8"
         >
           <div className="flex flex-wrap items-center gap-2" data-hero-fade>
             <Sticker tone="bg-lime">
@@ -195,7 +195,7 @@ export function Hero() {
             data-hero-fade
           >
             <span>a</span>
-            <span className="border-ink bg-sun shadow-hard-sm relative inline-grid h-[1.3em] min-w-[9ch] overflow-hidden rounded-lg border-[3px] px-3">
+            <span className="border-ink bg-sun shadow-hard-sm relative inline-grid h-[1.6em] min-w-[9ch] overflow-hidden rounded-lg border-[3px] px-3 leading-none">
               {roles.map((r, i) => (
                 <span
                   key={r}
@@ -219,18 +219,22 @@ export function Hero() {
           </p>
 
           <div
-            className="mt-7 flex flex-wrap items-center gap-4"
+            className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
             data-hero-fade
           >
-            <RetroButton href="/documents/uResume.pdf" tone="bg-sun">
+            <RetroButton
+              href="/documents/uResume.pdf"
+              tone="bg-sun"
+              fullOnMobile
+            >
               Resume
               <ArrowUpRight
                 size={16}
                 className="transition-transform group-hover:rotate-45"
               />
             </RetroButton>
-            <RetroButton href="/projects" tone="bg-paper">
-              See my work
+            <RetroButton href="/projects" tone="bg-paper" fullOnMobile>
+              My work
               <ArrowDownRight
                 size={16}
                 className="transition-transform group-hover:-rotate-45"
@@ -243,13 +247,13 @@ export function Hero() {
       {/* Polaroid + stickers */}
       <div
         data-hero-parallax
-        className="relative mx-auto w-full max-w-sm md:mx-0"
+        className="relative mx-auto w-full max-w-[17rem] sm:max-w-sm md:mx-0"
       >
         <div
           data-hero
           data-reveal=""
           data-hero-photo
-          className="border-ink bg-paper shadow-hard-lg relative rotate-2 rounded-lg border-[3px] p-3 pb-14"
+          className="border-ink bg-paper shadow-hard-lg relative rotate-2 rounded-lg border-[3px] p-2.5 pb-12 sm:p-3 sm:pb-14"
         >
           <div className="border-ink bg-lilac relative aspect-[4/5] w-full overflow-hidden rounded-sm border-[3px]">
             <Image
@@ -262,7 +266,7 @@ export function Hero() {
             />
             <div className="bg-halftone pointer-events-none absolute inset-0 opacity-30 mix-blend-multiply" />
           </div>
-          <p className="font-display absolute bottom-4 left-4 -rotate-2 text-2xl font-extrabold tracking-tight">
+          <p className="font-display absolute bottom-3 left-3 -rotate-2 text-xl font-extrabold tracking-tight sm:bottom-4 sm:left-4 sm:text-2xl">
             me, probably coding
           </p>
           {/* tape */}
@@ -275,17 +279,10 @@ export function Hero() {
           data-reveal=""
           className="pointer-events-none absolute inset-0"
         >
-          <span data-hero-sticker className="absolute -top-6 -left-6 block">
-            <span
-              data-float
-              className="border-ink bg-sun font-pixel shadow-hard grid h-20 w-20 -rotate-12 place-items-center rounded-full border-[3px] text-center text-[10px] leading-tight"
-            >
-              est.
-              <br />
-              2004
-            </span>
-          </span>
-          <span data-hero-sticker className="absolute top-1/3 -right-5 block">
+          <span
+            data-hero-sticker
+            className="absolute top-1/3 -right-2 block sm:-right-5"
+          >
             <span
               data-float
               className="border-ink bg-lime shadow-hard block rotate-6 rounded-lg border-[3px] px-3 py-1.5 font-mono text-xs font-bold uppercase"
@@ -293,7 +290,10 @@ export function Hero() {
               ships fast ⚡
             </span>
           </span>
-          <span data-hero-sticker className="absolute bottom-20 -left-8 block">
+          <span
+            data-hero-sticker
+            className="absolute bottom-20 -left-2 block sm:-left-8"
+          >
             <span
               data-float
               className="border-ink bg-cyan shadow-hard block -rotate-6 rounded-lg border-[3px] px-3 py-1.5 font-mono text-xs font-bold uppercase"
@@ -301,7 +301,10 @@ export function Hero() {
               {'</>'} 24/7
             </span>
           </span>
-          <span data-hero-sticker className="absolute -right-3 -bottom-4 block">
+          <span
+            data-hero-sticker
+            className="absolute -right-1 -bottom-4 block sm:-right-3"
+          >
             <span
               data-float
               className="border-ink bg-pink shadow-hard grid h-14 w-14 place-items-center rounded-full border-[3px] text-2xl"

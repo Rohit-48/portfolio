@@ -33,7 +33,7 @@ export function Footer() {
           <span className="text-pink">♥</span> + GSAP
         </p>
         <p className="font-pixel text-lime text-[11px]">
-          ▶ thanks for scrolling this far
+          → thanks for scrolling this far
         </p>
       </div>
     </footer>

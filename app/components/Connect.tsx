@@ -91,7 +91,7 @@ export const Connect = () => {
             bar="bg-cyan"
             bodyClassName="p-3 md:p-4"
           >
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
               {rest.map((item: Social) => {
                 const external = item.href.startsWith('http')
                 return (
@@ -100,10 +100,10 @@ export const Connect = () => {
                     href={item.href}
                     target={external ? '_blank' : undefined}
                     rel={external ? 'noopener noreferrer' : undefined}
-                    className="group border-ink/15 bg-cream hover:border-ink hover:bg-paper hover:shadow-hard-sm flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1"
+                    className="group border-ink/15 bg-cream hover:border-ink hover:bg-paper hover:shadow-hard-sm flex items-center gap-2 rounded-xl border-2 px-2 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1 sm:gap-3 sm:px-3 sm:py-2.5"
                   >
                     <span
-                      className={`border-ink grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 transition-transform duration-300 group-hover:rotate-12 ${item.tone}`}
+                      className={`border-ink grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 transition-transform duration-300 group-hover:rotate-12 sm:h-9 sm:w-9 ${item.tone}`}
                     >
                       {React.createElement(
                         item.icon as unknown as React.FC<{ className: string }>,
@@ -111,16 +111,16 @@ export const Connect = () => {
                       )}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="font-display block truncate text-base font-extrabold">
+                      <span className="font-display block truncate text-sm font-extrabold sm:text-base">
                         {item.label}
                       </span>
-                      <span className="text-ink/50 block truncate font-mono text-[11px]">
+                      <span className="text-ink/50 hidden truncate font-mono text-[11px] sm:block">
                         {item.tag}
                       </span>
                     </span>
                     <ArrowUpRight
                       size={14}
-                      className="text-ink/30 group-hover:text-ink shrink-0 transition-all duration-200 group-hover:rotate-45"
+                      className="text-ink/30 group-hover:text-ink hidden shrink-0 transition-all duration-200 group-hover:rotate-45 sm:block"
                     />
                   </a>
                 )
