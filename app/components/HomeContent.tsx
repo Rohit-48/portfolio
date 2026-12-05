@@ -13,6 +13,8 @@ import { Connect } from './Connect'
 import { Hero } from './home/Hero'
 import { Skills } from './home/Skills'
 import { ProjectList } from './home/ProjectList'
+import { Readme } from './home/Readme'
+import { SkillIcon, SkillSprite } from './home/SkillIcons'
 import { Marquee } from './anim/Marquee'
 import { Reveal } from './anim/Reveal'
 import { SectionHeader } from './retro/SectionHeader'
@@ -25,23 +27,26 @@ export default function HomeContent() {
 
   return (
     <div className="mx-auto w-full max-w-5xl">
+      <SkillSprite />
       <Hero />
 
       {/* tilted skills ticker — breaks out of the container edge to edge */}
       <div className="border-ink bg-ink text-cream relative left-1/2 mt-14 w-screen -translate-x-1/2 -rotate-2 border-y-[3px] py-3 md:mt-24">
         <Marquee speed={70}>
-          {skillshowcase.map(({ icon: Icon, label }) => (
+          {skillshowcase.map(({ label }) => (
             <span
               key={label}
               className="font-display flex items-center gap-3 px-5 text-2xl font-extrabold tracking-tight uppercase"
             >
-              <Icon className="text-lime h-6 w-6" />
+              <SkillIcon label={label} className="text-lime h-6 w-6" />
               {label}
               <span className="text-pink">✦</span>
             </span>
           ))}
         </Marquee>
       </div>
+
+      <Readme />
 
       {/* Projects */}
       <section className="mt-16 md:mt-28">

@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  async redirects() {
+    return [{ source: "/llm.txt", destination: "/llms.txt", permanent: true }];
+  },
   images: {
     remotePatterns: [
       {

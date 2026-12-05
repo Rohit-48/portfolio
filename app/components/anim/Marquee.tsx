@@ -15,8 +15,9 @@ type MarqueeProps = {
 }
 
 /**
- * Infinite horizontal ticker. Content is duplicated once and the track is
- * shifted by exactly one copy's width, so the loop is seamless.
+ * Infinite horizontal ticker. The content is cloned once on the client (so
+ * server HTML carries a single copy) and the track is shifted by exactly one
+ * copy's width, so the loop is seamless.
  */
 export function Marquee({
   children,
@@ -33,7 +34,12 @@ export function Marquee({
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
         const el = track.current
-        if (!el) return
+        const original = el?.firstElementChild
+        if (!el || !original) return
+        const copy = original.cloneNode(true) as HTMLElement
+        copy.setAttribute('aria-hidden', 'true')
+        copy.setAttribute('inert', '')
+        el.appendChild(copy)
         const half = el.scrollWidth / 2
 
         gsap.set(el, { x: reverse ? -half : 0 })
@@ -44,7 +50,7 @@ export function Marquee({
           repeat: -1,
         })
 
-        if (!scrollReactive) return
+        if (!scrollReactive) return () => copy.remove()
         // scrolling down runs the ticker forward, scrolling up flips it;
         // faster scrolling = faster ticker, easing back to cruise speed.
         const st = ScrollTrigger.create({
@@ -65,7 +71,10 @@ export function Marquee({
             })
           },
         })
-        return () => st.kill()
+        return () => {
+          st.kill()
+          copy.remove()
+        }
       })
     },
     { scope: root, dependencies: [speed, reverse, scrollReactive] },
@@ -75,9 +84,6 @@ export function Marquee({
     <div ref={root} className={cn('overflow-hidden', className)}>
       <div ref={track} className="flex w-max">
         <div className="flex shrink-0 items-center">{children}</div>
-        <div className="flex shrink-0 items-center" aria-hidden="true">
-          {children}
-        </div>
       </div>
     </div>
   )

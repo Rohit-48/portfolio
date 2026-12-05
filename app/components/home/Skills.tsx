@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { skillshowcase } from '@/data/skills'
+import { SkillIcon } from './SkillIcons'
 import { gsap, useGSAP, MOTION_OK, MOTION_REDUCED } from '@/lib/gsap'
 
 const tones = [
@@ -84,7 +85,7 @@ export function Skills() {
         {skillshowcase.length} stickers
       </span>
       <ul className="flex flex-wrap gap-2.5 md:gap-3">
-        {skillshowcase.map(({ icon: Icon, label }, i) => (
+        {skillshowcase.map(({ label }, i) => (
           <li
             key={label}
             data-skill
@@ -92,7 +93,7 @@ export function Skills() {
             className={`border-ink shadow-hard-sm inline-flex cursor-default items-center gap-2 rounded-full border-[3px] px-3.5 py-2 font-mono text-xs font-bold uppercase md:text-sm ${tones[i % tones.length]}`}
           >
             <span className="border-ink bg-paper grid h-6 w-6 place-items-center rounded-full border-2">
-              <Icon className="h-3.5 w-3.5" />
+              <SkillIcon label={label} className="h-3.5 w-3.5" />
             </span>
             {label}
           </li>

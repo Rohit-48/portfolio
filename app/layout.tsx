@@ -12,6 +12,9 @@ import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/anim/ScrollProgress'
 import { Cursor } from './components/anim/Cursor'
 import { Analytics } from '@vercel/analytics/next'
+import { JsonLd } from './components/JsonLd'
+import { siteJsonLd } from '@/lib/agent/jsonld'
+import { SITE } from '@/lib/site'
 
 const bricolage = Bricolage_Grotesque({
   variable: '--font-bricolage',
@@ -38,6 +41,7 @@ const silkscreen = Silkscreen({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: 'Rohit | Web Engineer & Developer',
     template: '%s | Rohit',
@@ -45,13 +49,11 @@ export const metadata: Metadata = {
   description:
     'Web Engineer crafting pixel-perfect, retro-futuristic digital experiences. Specializing in React, Next.js, TypeScript, and modern web technologies.',
   keywords: [
-    'Web Developer',
-    'Frontend Engineer',
-    'React',
-    'Next.js',
-    'TypeScript',
+    ...SITE.knowsAbout,
+    'Web Engineer',
     'Portfolio',
     'Rohit',
+    'rohitvince',
   ],
   authors: [{ name: 'Rohit' }],
   creator: 'Rohit',
@@ -109,6 +111,7 @@ export default function RootLayout({
             __html: "document.documentElement.classList.add('js')",
           }}
         />
+        <JsonLd data={siteJsonLd()} />
       </head>
       <body
         className={`${bricolage.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${silkscreen.variable} retro-grid min-h-screen overflow-x-hidden font-sans antialiased`}

@@ -32,6 +32,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     ...blogUrls,
+    ...(['about', 'contact', 'privacy'] as const).map((slug) => ({
+      url: `${baseUrl}/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: slug === 'privacy' ? 0.3 : 0.6,
+    })),
     {
       url: `${baseUrl}/other`,
       lastModified: new Date(),

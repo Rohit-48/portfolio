@@ -1,4 +1,12 @@
+import Link from 'next/link'
 import { Marquee } from './anim/Marquee'
+
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/llms.txt', label: 'llms.txt' },
+]
 
 const words = [
   'build cool stuff',
@@ -27,11 +35,26 @@ export function Footer() {
           </span>
         ))}
       </Marquee>
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 font-mono text-xs sm:flex-row">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 font-mono text-xs md:flex-row">
         <p>
           © {new Date().getFullYear()} Rohit — handcrafted with{' '}
           <span className="text-pink">♥</span> + GSAP
         </p>
+        <nav aria-label="Site">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  prefetch={l.href.endsWith('.txt') ? false : undefined}
+                  className="hover:text-sun underline-offset-4 hover:underline"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="font-pixel text-lime text-[11px]">
           → thanks for scrolling this far
         </p>

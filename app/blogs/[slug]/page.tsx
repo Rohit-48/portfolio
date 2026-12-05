@@ -9,6 +9,9 @@ import { isValidElement } from 'react'
 import { formatDate } from '@/lib/utils'
 import { Reveal } from '@/app/components/anim/Reveal'
 import { SplitHeading } from '@/app/components/anim/SplitHeading'
+import { JsonLd } from '@/app/components/JsonLd'
+import { postJsonLd } from '@/lib/agent/jsonld'
+import type { Metadata } from 'next'
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
@@ -65,6 +68,25 @@ function toPlainText(node: ReactNode): string {
   return ''
 }
 
+export async function generateMetadata({
+  params,
+}: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const post = await getPostBySlug(slug)
+  if (!post) return {}
+  return {
+    title: post.title,
+    description: post.excerpt,
+    keywords: post.tags,
+    alternates: { canonical: `/blogs/${post.slug}` },
+    openGraph: {
+      type: 'article',
+      title: post.title,
+      description: post.excerpt,
+    },
+  }
+}
+
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params
   const post = await getPostBySlug(slug)
@@ -80,6 +102,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="mx-auto w-full max-w-5xl pb-12">
+      <JsonLd data={postJsonLd(post)} />
       {/* Back */}
       <Reveal y={10} className="mb-6">
         <Link
