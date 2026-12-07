@@ -106,7 +106,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // font variables live on <html> so Tailwind's :root theme tokens
+    // (--font-sans, --font-display, ...) can resolve them
+    <html
+      lang="en"
+      className={`${chillax.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${silkscreen.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* flag JS early so [data-reveal] content can start hidden without a flash */}
         <script
@@ -117,7 +123,7 @@ export default function RootLayout({
         <JsonLd data={siteJsonLd()} />
       </head>
       <body
-        className={`${chillax.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${silkscreen.variable} retro-grid min-h-screen overflow-x-hidden font-sans antialiased`}
+        className={`retro-grid min-h-screen overflow-x-hidden font-sans antialiased`}
         suppressHydrationWarning
       >
         <div className="grain" aria-hidden="true" />
