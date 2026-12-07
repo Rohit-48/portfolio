@@ -137,6 +137,43 @@ bun run build
 \`\`\``,
   },
   {
+    slug: 'retro-desk',
+    title: 'RETRO DESK',
+    description:
+      'A cozy, interactive 3D retro gaming desk built while learning Three.js and Blender: a playable CRT monitor, pixel-art posters, a neon sign and desk toys that react when you hover them.',
+    tags: ['THREE.JS', 'BLENDER', 'REACT', 'TYPESCRIPT', '3D'],
+    status: 'live',
+    year: 2026,
+    githubUrl: 'https://github.com/Rohit-48/cyberdesktop',
+    liveUrl: 'https://cyberdeskop.netlify.app',
+    featured: true,
+    stack: ['Three.js', 'Blender', 'React', 'TypeScript', 'Vite'],
+    imageUrl: '/images/projects/retro-desk.webp',
+    content: `## What It Is
+
+Retro Desk is my learning project for Three.js and Blender. It's a late-night gamer's desk modelled in Blender and rendered in the browser with Three.js. There's a chunky CRT computer, a console, posters for made-up arcade games and a glowing HACKATHON neon sign.
+
+## Things To Poke At
+
+- **Playable Monitor** - click the CRT to play a tiny pixel platformer on the screen
+- **Hover Everything** - the lamp, headphones, cactus, coffee cup, handheld and other desk toys react when you hover them
+- **Pixel Mascot** - a little pixel character who also shows up on the loading screen
+- **Retro Details** - a digital clock, game cartridges, floating coin blocks and pixel clouds
+
+## What I Learned
+
+- **Blender** - modelling and materials for a stylised low-poly scene
+- **Three.js** - scenes, cameras, lighting and pointer interaction for hover and click
+- **Shipping 3D On The Web** - keeping assets light and adding a loading screen
+
+## Stack
+
+- **Three.js** - real-time 3D rendering
+- **Blender** - modelling and texturing
+- **React + TypeScript** - UI and app shell
+- **Vite** - dev server and build`,
+  },
+  {
     slug: 'hubeee',
     title: 'DEVHUB',
     description:
