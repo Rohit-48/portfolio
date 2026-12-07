@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from 'next'
-import {
-  Bricolage_Grotesque,
-  Silkscreen,
-  Space_Grotesk,
-  Space_Mono,
-} from 'next/font/google'
+import localFont from 'next/font/local'
+import { Silkscreen, Space_Grotesk, Space_Mono } from 'next/font/google'
 import './globals.css'
 import { Container } from './components/Container'
 import { Navbar } from './components/Navbar'
@@ -16,10 +12,16 @@ import { JsonLd } from './components/JsonLd'
 import { siteJsonLd } from '@/lib/agent/jsonld'
 import { SITE } from '@/lib/site'
 
-const bricolage = Bricolage_Grotesque({
-  variable: '--font-bricolage',
-  subsets: ['latin'],
-  weight: ['400', '600', '800'],
+// Chillax by Indian Type Foundry, from Fontshare (ITF Free Font License), self-hosted
+const chillax = localFont({
+  variable: '--font-chillax',
+  display: 'swap',
+  src: [
+    { path: './fonts/chillax/Chillax-400.woff2', weight: '400' },
+    { path: './fonts/chillax/Chillax-500.woff2', weight: '500' },
+    { path: './fonts/chillax/Chillax-600.woff2', weight: '600' },
+    { path: './fonts/chillax/Chillax-700.woff2', weight: '700' },
+  ],
 })
 
 const spaceGrotesk = Space_Grotesk({
@@ -114,7 +116,7 @@ export default function RootLayout({
         <JsonLd data={siteJsonLd()} />
       </head>
       <body
-        className={`${bricolage.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${silkscreen.variable} retro-grid min-h-screen overflow-x-hidden font-sans antialiased`}
+        className={`${chillax.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${silkscreen.variable} retro-grid min-h-screen overflow-x-hidden font-sans antialiased`}
         suppressHydrationWarning
       >
         <div className="grain" aria-hidden="true" />

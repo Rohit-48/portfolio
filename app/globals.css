@@ -22,8 +22,7 @@
   --color-sun: #ffd23f;
   --color-mint: #7af0c4;
 
-  --font-display:
-    var(--font-bricolage), 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-display: var(--font-chillax), 'Chillax', system-ui, sans-serif;
   --font-mono: var(--font-space-mono), 'Space Mono', ui-monospace, monospace;
   --font-pixel: var(--font-silkscreen), 'Silkscreen', monospace;
   --font-sans:
