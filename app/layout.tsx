@@ -8,6 +8,7 @@ import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/anim/ScrollProgress'
 import { Cursor } from './components/anim/Cursor'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { JsonLd } from './components/JsonLd'
 import { SoundEffects } from './components/SoundEffects'
 import { siteJsonLd } from '@/lib/agent/jsonld'
@@ -136,6 +137,7 @@ export default function RootLayout({
         </Container>
         <Footer />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
