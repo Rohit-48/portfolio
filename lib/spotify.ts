@@ -14,6 +14,13 @@ const RECENTLY_PLAYED_ENDPOINT =
   'https://api.spotify.com/v1/me/player/recently-played?limit=1'
 
 async function getAccessToken() {
+  if (!client_id || !client_secret || !refresh_token) {
+    console.error('Spotify: missing env vars', {
+      SPOTIFY_CLIENT_ID: Boolean(client_id),
+      SPOTIFY_CLIENT_SECRET: Boolean(client_secret),
+      SPOTIFY_REFRESH_TOKEN: Boolean(refresh_token),
+    })
+  }
   const response = await fetch(TOKEN_ENDPOINT, {
     method: 'POST',
     headers: {
@@ -26,7 +33,15 @@ async function getAccessToken() {
     }),
   })
 
-  return response.json()
+  const data = await response.json()
+  if (!response.ok || !data.access_token) {
+    // log Spotify's error code only, never the credentials
+    console.error('Spotify: token refresh failed', response.status, {
+      error: data.error,
+      description: data.error_description,
+    })
+  }
+  return data
 }
 
 export async function getNowPlaying() {
@@ -39,6 +54,8 @@ export async function getNowPlaying() {
     next: { revalidate: 30 }, // Cache for 30 seconds
   })
 
+  if (response.status > 400)
+    console.error('Spotify: currently-playing failed', response.status)
   if (response.status === 204 || response.status > 400) {
     return { isPlaying: false }
   }

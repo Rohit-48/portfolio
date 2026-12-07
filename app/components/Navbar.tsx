@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Menu, X, Sparkles } from 'lucide-react'
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
+import { SoundToggle } from './SoundToggle'
 
 const navLinks = [
   { label: 'Home', path: '/', tone: 'bg-sun' },
@@ -163,17 +164,21 @@ export const Navbar = () => {
             </a>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            className="border-ink bg-sun shadow-hard-sm grid h-10 w-10 shrink-0 place-items-center rounded-lg border-[3px] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <SoundToggle />
+            {/* Mobile toggle */}
+            <button
+              type="button"
+              className="border-ink bg-sun shadow-hard-sm grid h-10 w-10 shrink-0 place-items-center rounded-lg border-[3px] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none md:hidden"
+              onClick={() => setIsOpen(!isOpen)}
+              data-sound={isOpen ? 'close' : 'open'}
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
 
         {isOpen && (

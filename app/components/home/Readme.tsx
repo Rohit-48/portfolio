@@ -63,7 +63,10 @@ export function Readme() {
                 className="font-display text-4xl leading-none font-extrabold tracking-tight uppercase md:text-5xl"
               >
                 About{' '}
-                <span className="border-ink bg-pink shadow-hard-sm inline-block -rotate-3 rounded-lg border-[3px] px-2 transition-transform duration-300 hover:rotate-3">
+                <span
+                  data-sound-hover="boing"
+                  className="border-ink bg-pink shadow-hard-sm inline-block -rotate-3 rounded-lg border-[3px] px-2 transition-transform duration-300 hover:rotate-3"
+                >
                   me
                 </span>
               </h2>
@@ -85,6 +88,7 @@ export function Readme() {
             {homeReadme.facts.map((f, i) => (
               <div
                 key={f.label}
+                data-sound-hover="pop"
                 className={cn(
                   'border-ink shadow-hard-sm hover:shadow-hard rounded-xl border-[3px] px-4 py-3 transition-transform duration-300 hover:scale-105 hover:rotate-0',
                   factStyles[i % factStyles.length],

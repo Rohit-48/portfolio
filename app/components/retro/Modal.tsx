@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { gsap, useGSAP, MOTION_OK } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/sound'
 
 /**
  * Accessible modal shell: scroll lock, Escape to close, focus moved in and
@@ -33,6 +34,7 @@ export function Modal({
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     panel.current?.focus()
+    playSound('open')
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeRef.current()
@@ -42,6 +44,7 @@ export function Modal({
       document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', onKey)
       previouslyFocused?.focus?.()
+      playSound('close')
     }
   }, [])
 

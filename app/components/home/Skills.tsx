@@ -90,6 +90,7 @@ export function Skills() {
             key={label}
             data-skill
             data-cursor
+            data-sound-hover="boing"
             className={`border-ink shadow-hard-sm inline-flex cursor-default items-center gap-2 rounded-full border-[3px] px-3.5 py-2 font-mono text-xs font-bold uppercase md:text-sm ${tones[i % tones.length]}`}
           >
             <span className="border-ink bg-paper grid h-6 w-6 place-items-center rounded-full border-2">

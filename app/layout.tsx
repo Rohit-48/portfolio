@@ -9,6 +9,7 @@ import { ScrollProgress } from './components/anim/ScrollProgress'
 import { Cursor } from './components/anim/Cursor'
 import { Analytics } from '@vercel/analytics/next'
 import { JsonLd } from './components/JsonLd'
+import { SoundEffects } from './components/SoundEffects'
 import { siteJsonLd } from '@/lib/agent/jsonld'
 import { SITE } from '@/lib/site'
 
@@ -122,6 +123,7 @@ export default function RootLayout({
         <div className="grain" aria-hidden="true" />
         <ScrollProgress />
         <Cursor />
+        <SoundEffects />
         <Navbar />
         <Container>
           <main className="pt-24 sm:pt-28">{children}</main>
