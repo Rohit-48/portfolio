@@ -1,9 +1,9 @@
 import { projects } from '@/data/project'
 import { skillshowcase } from '@/data/skills'
-import { otherImages } from '@/data/other'
+import { STREAM } from '@/data/stream'
 import { sortProjects } from '@/lib/projects'
 import { getAllPosts, getPostBySlug } from '@/lib/posts'
-import { getUploadedGallery } from '@/lib/gallery'
+import { getLatestVideos } from '@/lib/youtube'
 import { SITE, absoluteUrl } from '@/lib/site'
 import { homeReadme } from '@/lib/content/home'
 import {
@@ -45,7 +45,7 @@ function siteNav() {
     `- ${link('Home', '/')}`,
     `- ${link('Projects', '/projects')}`,
     `- ${link('Blog', '/blogs')}`,
-    `- ${link('Gallery', '/other')}`,
+    `- ${link('Other', '/other')}`,
     `- ${link('About', '/about')}`,
     `- ${link('Contact', '/contact')}`,
     `- ${link('Privacy', '/privacy')}`,
@@ -145,21 +145,35 @@ export async function postMarkdown(slug: string) {
   ].join('\n')
 }
 
-export async function galleryMarkdown() {
-  const items = [...otherImages, ...(await getUploadedGallery())]
+export async function otherMarkdown() {
+  const videos = await getLatestVideos(STREAM.youtube.channelId, 6)
   return [
-    '# Gallery',
+    '# Other',
     '',
-    'Screenshots of my desktop setup, editor and other things I like.',
+    'Off the clock: chill streams, Valorant clips and low cortisol gaming.',
     '',
-    ...items.flatMap((i) => [
-      `## ${i.title}`,
-      '',
-      `![${i.alt}](${absoluteUrl(i.src)})`,
-      '',
-      `${i.description} (${i.category})`,
-      '',
-    ]),
+    `I go by **${STREAM.handle}** online.`,
+    '',
+    `> ${STREAM.bio}`,
+    '',
+    '## Where to find me',
+    '',
+    `- [Twitch](${STREAM.twitch.url}): chill streams`,
+    `- [YouTube](${STREAM.youtube.url}): Valorant clips and gaming highlights`,
+    `- [Valorant on tracker.gg](${STREAM.valorant.trackerUrl}): Riot ID ${STREAM.valorant.riotId}, ${STREAM.valorant.main} main`,
+    '',
+    `Also playing: ${STREAM.games.join(', ')}.`,
+    '',
+    ...(videos.length
+      ? [
+          '## Latest uploads',
+          '',
+          ...videos.map(
+            (v) => `- [${v.title}](${v.url}) (${v.published.slice(0, 10)})`,
+          ),
+          '',
+        ]
+      : []),
     siteNav(),
     '',
   ].join('\n')
@@ -210,7 +224,7 @@ export async function renderMarkdown(
   if (path === '/') return { status: 200, body: await homeMarkdown() }
   if (path === '/projects') return { status: 200, body: projectsMarkdown() }
   if (path === '/blogs') return { status: 200, body: await blogsMarkdown() }
-  if (path === '/other') return { status: 200, body: await galleryMarkdown() }
+  if (path === '/other') return { status: 200, body: await otherMarkdown() }
   if (parts.length === 1 && trustBySlug[parts[0]])
     return { status: 200, body: trustPageMarkdown(trustBySlug[parts[0]]) }
   if (parts.length === 2 && parts[0] === 'blogs' && /^[\w-]+$/.test(parts[1])) {

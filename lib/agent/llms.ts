@@ -50,7 +50,7 @@ export async function buildLlmsTxt() {
     '',
     '## Optional',
     '',
-    `- [Gallery](${md('/other')}): Screenshots of desktop setup and editor`,
+    `- [Other](${md('/other')}): Gaming and streaming: Twitch, YouTube and Valorant`,
     `- [Resume (PDF)](${md('/documents/uResume.pdf')}): One-page resume`,
     `- [Sitemap](${md('/sitemap.xml')}): Every URL on the site`,
     '',
