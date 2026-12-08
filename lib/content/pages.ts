@@ -54,7 +54,7 @@ export const aboutPage: TrustPage = {
         { label: 'Projects', href: '/projects' },
         { label: 'Blog', href: '/blogs' },
         { label: 'Contact', href: '/contact' },
-        { label: 'Resume (PDF)', href: '/documents/uResume.pdf' },
+        { label: 'Resume (PDF)', href: '/documents/myResume.pdf' },
       ],
     },
   ],

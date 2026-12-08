@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+% --------- Packages ----------
+\usepackage[margin=1cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+
+% --------- Colors ----------
+\definecolor{textgray}{RGB}{40, 40, 40}
+\definecolor{accent}{RGB}{0, 86, 179}
+
+% --------- Formatting ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagenumbering{gobble}
+\color{textgray}
+\hypersetup{colorlinks=true, urlcolor=accent}
+
+\titleformat{\section}
+  {\large\bfseries\color{accent}}
+  {}
+  {0pt}
+  {}
+  [\titlerule]
+
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% --------- Commands ----------
+% {url}{name}{stack}{date}
+\newcommand{\projectItem}[4]{%
+  \textbf{\href{#1}{#2}} \enspace\textbar\enspace \textit{\small #3} \hfill \textit{#4}\\
+}
+\newcommand{\projectGap}{\vspace{5pt}}
+\newcommand{\skill}[2]{\textbf{#1:} #2\\[2pt]}
+
+% --------- Document ----------
+\begin{document}
+
+% --------- Header ----------
+{\huge\bfseries Rohit Mandavkar} \hfill \textbf{Full Stack Web Developer}\\[5pt]
+\faMapMarker* \, India \quad
+\faPhone \, (+91) 7058315306 \quad
+\faEnvelope \, \href{mailto:giyutomioka48@proton.me}{giyutomioka48@proton.me} \quad
+\faGlobe \, \href{https://rohitxyz.me}{rohitxyz.me}\\[2pt]
+\href{https://github.com/Rohit-48}{\faGithub \, Rohit-48} \quad
+\href{https://www.linkedin.com/in/rohit48/}{\faLinkedin \, rohit48} \quad
+\href{https://x.com/rohitcpp}{\faTwitter \, rohitcpp} \quad
+\href{https://www.youtube.com/@rohit-bruddha}{\faYoutube \, rohit-bruddha}
+
+% --------- Summary ----------
+\section*{\faBullseye \, Summary}
+Full stack developer with strong foundations in web engineering, modern JavaScript frameworks and backend systems in Node.js and Rust. I enjoy building expressive, accessible interfaces: component libraries, motion with GSAP, and interactive 3D with Three.js. Currently expanding into AI integration while pursuing a computer science degree.
+
+% --------- Education ----------
+\section*{\faGraduationCap \, Education}
+\textbf{BITS Pilani} \enspace\textbar\enspace \textit{B.Sc. Computer Science} \hfill \textit{2025 to Present}
+
+% --------- Projects ----------
+\section*{\faCode \, Projects}
+
+\projectItem{https://yeet-ui.vercel.app}{YEET/UI}{JavaScript, GSAP, CSS, Vite, Web Audio API}{2026}
+Component library for plain HTML animated with GSAP: 24 components wired up by one \texttt{yeet.init()} call, with a showcase site and synthesized UI sounds
+\projectGap
+
+\projectItem{https://github.com/Rohit-48/Kanso}{Kanso UI}{TypeScript, React, Next.js, Tailwind CSS v4, Radix UI}{2026}
+Minimal, accessible React components you copy into your app and own, distributed in the shadcn registry format and installed with one CLI command
+\projectGap
+
+\projectItem{https://github.com/Rohit-48/My-Crate}{My Crate}{Rust, Astro, Hono.js, TypeScript, SQLite}{Ongoing}
+Publishing system you host yourself that turns Obsidian markdown notes into a fast, customizable website without being locked into a subscription
+\projectGap
+
+\projectItem{https://github.com/Rohit-48/HUBEEE}{DevHub}{Rust, Ratatui, Crossterm, Clap, Git2}{2026}
+Terminal workspace manager that scans a project root, tracks git state, scores project health and offers a TUI you drive from the keyboard
+\projectGap
+
+\projectItem{https://github.com/Rohit-48/Neurolink}{NeuroLink}{Rust, Axum, TypeScript, Node.js}{January 2025}
+Fast peer to peer file sharing service in a single binary, with a built in web UI for uploading from the browser
+\projectGap
+
+\projectItem{https://cyberdeskop.netlify.app}{Retro Desk}{Three.js, Blender, React, TypeScript}{December 2026}
+Interactive 3D retro gaming desk modelled in Blender and rendered with Three.js, with a playable CRT monitor
+\projectGap
+
+\projectItem{https://jjknews.netlify.app}{Jujutsu Chronicle}{React, TypeScript, Vite, Tailwind CSS, GSAP}{2026}
+Fan news site styled as a vintage broadsheet newspaper, with a breaking news ticker and routed article pages
+\projectGap
+
+\projectItem{https://rohitxyz.me}{rohitxyz.me}{Next.js, TypeScript, Tailwind CSS, GSAP}{2024 to Present}
+Portfolio with a retro look, GSAP motion, synthesized UI sounds, a live Spotify widget and Markdown endpoints for AI agents
+
+% --------- Skills ----------
+\section*{\faTools \, Skills}
+\skill{Languages}{TypeScript, JavaScript, Rust, C, Python}
+\skill{Frontend}{React, Next.js, Tailwind CSS, GSAP, Framer Motion, Three.js, Radix UI, HTML, CSS}
+\skill{Backend}{Node.js, Express.js, WebSockets, Hono.js, Fastify, REST APIs, tRPC, Axios}
+\skill{Backend (Rust)}{Actix Web, Axum, Tokio, gRPC, SQLx, Diesel, Serde, Reqwest, Tower, Ratatui}
+\skill{Auth \& Databases}{MongoDB, PostgreSQL, Redis, SQLite, Prisma, Mongoose, JWT, Bcrypt, Supabase, NeonDB}
+\skill{Infra}{Nginx, Docker, Git, CI/CD, PM2, Linux, NixOS, GitHub Actions, Vercel, AWS, Cloudflare, Netlify, Render}
+\skill{AI Integration}{Vercel AI SDK, Model Context Protocol, OpenAI API, Anthropic API, Tool Calling}
+\skill{Apps \& Others}{React Native, Expo, Electron.js, Blender, SEO, Domain Management, Web Hosting}
+
+\end{document}

@@ -9,7 +9,10 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   async redirects() {
-    return [{ source: "/llm.txt", destination: "/llms.txt", permanent: true }];
+    return [
+      { source: "/llm.txt", destination: "/llms.txt", permanent: true },
+      { source: "/documents/uResume.pdf", destination: "/documents/myResume.pdf", permanent: true },
+    ];
   },
   images: {
     remotePatterns: [

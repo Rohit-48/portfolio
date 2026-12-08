@@ -223,7 +223,7 @@ export function Hero() {
             data-hero-fade
           >
             <RetroButton
-              href="/documents/uResume.pdf"
+              href="/documents/myResume.pdf"
               tone="bg-sun"
               fullOnMobile
             >

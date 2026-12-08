@@ -23,7 +23,7 @@
 | **State**         | Maharashtra                                                                                                                                          |
 | **ZIP**           | 415612                                                                                                                                               |
 | **Country**       | India                                                                                                                                                |
-| **Resume**        | /documents/Resume.pdf                                                                                                                                |
+| **Resume**        | /documents/myResume.pdf                                                                                                                              |
 | **Live Site**     | https://rohitvince.in/                                                                                                                               |
 
 ---
