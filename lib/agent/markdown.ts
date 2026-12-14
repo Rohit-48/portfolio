@@ -1,9 +1,8 @@
 import { projects } from '@/data/project'
 import { skillshowcase } from '@/data/skills'
-import { STREAM } from '@/data/stream'
+import { GALLERY, STREAM } from '@/data/stream'
 import { sortProjects } from '@/lib/projects'
 import { getAllPosts, getPostBySlug } from '@/lib/posts'
-import { getLatestVideos } from '@/lib/youtube'
 import { SITE, absoluteUrl } from '@/lib/site'
 import { homeReadme } from '@/lib/content/home'
 import {
@@ -145,8 +144,7 @@ export async function postMarkdown(slug: string) {
   ].join('\n')
 }
 
-export async function otherMarkdown() {
-  const videos = await getLatestVideos(STREAM.youtube.channelId, 6)
+export function otherMarkdown() {
   return [
     '# Other',
     '',
@@ -164,16 +162,10 @@ export async function otherMarkdown() {
     '',
     `Also playing: ${STREAM.games.join(', ')}.`,
     '',
-    ...(videos.length
-      ? [
-          '## Latest uploads',
-          '',
-          ...videos.map(
-            (v) => `- [${v.title}](${v.url}) (${v.published.slice(0, 10)})`,
-          ),
-          '',
-        ]
-      : []),
+    '## Saved art',
+    '',
+    ...GALLERY.map((g) => `- ${g.caption}: ${g.alt}`),
+    '',
     siteNav(),
     '',
   ].join('\n')
@@ -224,7 +216,7 @@ export async function renderMarkdown(
   if (path === '/') return { status: 200, body: await homeMarkdown() }
   if (path === '/projects') return { status: 200, body: projectsMarkdown() }
   if (path === '/blogs') return { status: 200, body: await blogsMarkdown() }
-  if (path === '/other') return { status: 200, body: await otherMarkdown() }
+  if (path === '/other') return { status: 200, body: otherMarkdown() }
   if (parts.length === 1 && trustBySlug[parts[0]])
     return { status: 200, body: trustPageMarkdown(trustBySlug[parts[0]]) }
   if (parts.length === 2 && parts[0] === 'blogs' && /^[\w-]+$/.test(parts[1])) {

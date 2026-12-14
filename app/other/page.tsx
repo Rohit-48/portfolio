@@ -4,11 +4,8 @@ import { RetroWindow } from '../components/retro/RetroWindow'
 import { RetroButton } from '../components/retro/Button'
 import { SectionHeader } from '../components/retro/SectionHeader'
 import { Sticker } from '../components/retro/Sticker'
-import { STREAM } from '@/data/stream'
-import { getLatestVideos } from '@/lib/youtube'
-import { cn } from '@/lib/utils'
-
-export const revalidate = 3600
+import { ArtCarousel } from '../components/other/ArtCarousel'
+import { GALLERY, STREAM } from '@/data/stream'
 
 export const metadata: Metadata = {
   title: 'Other',
@@ -18,21 +15,8 @@ export const metadata: Metadata = {
 }
 
 const GAME_TONES = ['bg-pink', 'bg-cyan', 'bg-sun', 'bg-lime']
-const CARD_TILTS = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]', 'rotate-[0.5deg]']
 
-function formatDate(iso: string) {
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return ''
-  return d.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
-
-export default async function Other() {
-  const videos = await getLatestVideos(STREAM.youtube.channelId, 6)
-
+export default function Other() {
   return (
     <div className="mx-auto w-full max-w-5xl pb-12">
       <SectionHeader
@@ -167,78 +151,19 @@ export default async function Other() {
         </RetroWindow>
       </div>
 
-      {/* youtube */}
+      {/* art carousel */}
       <RetroWindow
-        title={`latest_uploads · ${STREAM.youtube.handle}`}
-        bar="bg-sun"
+        title="saved_art.gallery"
+        bar="bg-cyan"
         className="mt-8"
-        bodyClassName="p-5 md:p-6"
+        bodyClassName="p-4 md:p-6"
         actions={
-          <a
-            href={STREAM.youtube.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[11px] font-bold uppercase hover:underline"
-          >
-            see all ↗
-          </a>
+          <span className="font-mono text-[11px] font-bold uppercase">
+            drag · ← →
+          </span>
         }
       >
-        {videos.length > 0 ? (
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {videos.map((v, i) => (
-              <li key={v.id}>
-                <a
-                  href={v.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-sound-hover="pop"
-                  className={cn(
-                    'group border-ink bg-paper shadow-hard-sm hover:shadow-hard block overflow-hidden rounded-lg border-[3px] transition-transform duration-200 hover:rotate-0',
-                    CARD_TILTS[i % CARD_TILTS.length],
-                  )}
-                >
-                  <div className="border-ink relative aspect-video overflow-hidden border-b-[3px]">
-                    <Image
-                      src={v.thumbnail}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="border-ink bg-hotpink absolute right-2 bottom-2 grid h-8 w-8 place-items-center rounded-full border-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100"
-                    >
-                      ▶
-                    </span>
-                  </div>
-                  <div className="p-3">
-                    <h3 className="line-clamp-2 text-sm leading-snug font-bold">
-                      {v.title}
-                    </h3>
-                    <p className="text-ink/55 mt-1 font-mono text-[11px]">
-                      {formatDate(v.published)}
-                      {v.views !== null && ` · ${v.views.toLocaleString('en-US')} views`}
-                    </p>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-ink/70 text-sm">
-            Couldn&apos;t load the latest uploads right now.{' '}
-            <a
-              href={STREAM.youtube.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold underline"
-            >
-              Watch them on YouTube ↗
-            </a>
-          </p>
-        )}
+        <ArtCarousel shots={GALLERY} />
       </RetroWindow>
     </div>
   )
