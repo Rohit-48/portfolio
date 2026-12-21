@@ -65,6 +65,10 @@ export async function POST(req: Request) {
     stopWhen: isStepCount(4),
     maxOutputTokens: 500,
     temperature: 0.4,
+    onError: ({ error }) => {
+      const e = error as { name?: string; message?: string; statusCode?: number }
+      console.error('chat: model error', e?.name, e?.statusCode ?? '', e?.message)
+    },
   })
 
   return createUIMessageStreamResponse({
