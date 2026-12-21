@@ -12,6 +12,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { JsonLd } from './components/JsonLd'
 import { SoundEffects } from './components/SoundEffects'
 import { AskRohit } from './components/chat/AskRohit'
+import { chatEnabled } from '@/lib/chat/enabled'
 import { siteJsonLd } from '@/lib/agent/jsonld'
 import { SITE } from '@/lib/site'
 
@@ -137,7 +138,7 @@ export default function RootLayout({
           <main className="pt-24 sm:pt-28">{children}</main>
         </Container>
         <Footer />
-        <AskRohit />
+        {chatEnabled() && <AskRohit />}
         <Analytics />
         <SpeedInsights />
       </body>

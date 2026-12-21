@@ -9,6 +9,7 @@ import {
 import { systemPrompt } from '@/lib/chat/context'
 import { chatTools } from '@/lib/chat/tools'
 import { clientKey, createRateLimiter } from '@/lib/chat/rate-limit'
+import { chatEnabled } from '@/lib/chat/enabled'
 
 export const maxDuration = 30
 
@@ -32,6 +33,8 @@ function json(status: number, error: string, headers?: HeadersInit) {
 }
 
 export async function POST(req: Request) {
+  if (!chatEnabled()) return json(503, 'Chat is switched off right now.')
+
   const rl = limiter(clientKey(req.headers))
   if (!rl.ok) {
     return json(429, 'Slow down a bit, try again in a few minutes.', {
