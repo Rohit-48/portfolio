@@ -137,6 +137,64 @@ bun run build
 \`\`\``,
   },
   {
+    slug: 'glade-engine',
+    title: 'GLADE ENGINE',
+    description:
+      'A small 3D game engine written in Rust on top of wgpu, with a hand-drawn ink look, day and night, weather, physics and hot reload. Two sample games run on it, including a cosy solarpunk plant shop.',
+    tags: ['RUST', 'WGPU', 'GAME ENGINE', '3D', 'BLENDER'],
+    status: 'wip',
+    year: 2026,
+    githubUrl: 'https://github.com/Rohit-48/glade-engine',
+    featured: true,
+    stack: ['Rust', 'wgpu', 'WGSL', 'Rapier', 'hecs', 'egui', 'kira', 'Blender'],
+    imageUrl: '/images/projects/glade-engine.webp',
+    content: `## What It Is
+
+Glade Engine is a reusable 3D engine for making many small and medium games. Every game picks its own look and switches on only the parts it needs. It's still being built, and two sample games already run on it.
+
+## The Sample Games
+
+- **The Plant Shop** - a calm first-person game about a plant shop in a parked spacecraft. Pot, plant and water by hand, work out what customers want, and look after a small farm on the roof
+- **The Glade** - a quiet little scene with soft painted light, thick grass and glass, where a small creature walks up to a lantern and wakes it
+
+## What The Engine Does
+
+- **Looks** - painted light with colour ramps, ink outlines, shadows, fog, bloom, glass and grass that moves in the wind
+- **Day And Weather** - sun, moon and stars that follow the clock, clouds with shadows, rain, wet ground and mist
+- **Movement** - first-person walking, physics, lifts, and skeletal characters with blended animations
+- **Game Parts** - scenes in text files, saved games, menus, settings, sounds and music
+- **Hot Reload** - models, scenes, shaders and colours update while the game runs
+- **Testing** - games can run without a window and take screenshots that come out the same every time
+
+## Speed
+
+GPU time per frame at 1920x1080 on an RTX 3050 laptop. 60 FPS allows 16.6 ms.
+
+- **Plant shop, morning** - 4.1 ms
+- **Plant shop, rain** - 5.9 ms
+- **The glade** - 4.4 ms
+
+## Stack
+
+- **Rust** - the engine and both games
+- **wgpu + WGSL** - rendering through Vulkan
+- **Rapier** - physics
+- **hecs** - entity component system
+- **kira** - audio
+- **egui** - menus and the live style panel
+- **Blender** - models
+
+## Run It
+
+Needs Windows 10 or 11, a graphics card with Vulkan, and Rust.
+
+\`\`\`bash
+git clone https://github.com/Rohit-48/glade-engine.git
+cd glade-engine
+cargo run --release -p plant_shop
+\`\`\``,
+  },
+  {
     slug: 'retro-desk',
     title: 'RETRO DESK',
     description:
