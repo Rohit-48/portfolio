@@ -146,7 +146,16 @@ bun run build
     year: 2026,
     githubUrl: 'https://github.com/Rohit-48/glade-engine',
     featured: true,
-    stack: ['Rust', 'wgpu', 'WGSL', 'Rapier', 'hecs', 'egui', 'kira', 'Blender'],
+    stack: [
+      'Rust',
+      'wgpu',
+      'WGSL',
+      'Rapier',
+      'hecs',
+      'egui',
+      'kira',
+      'Blender',
+    ],
     imageUrl: '/images/projects/glade-engine.webp',
     content: `## What It Is
 

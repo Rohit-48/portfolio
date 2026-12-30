@@ -5,7 +5,11 @@
  * best-effort brake against one visitor hammering the chat, not a hard
  * global quota. Pair it with a Vercel Firewall rate-limit rule for that.
  */
-export type RateLimitResult = { ok: boolean; remaining: number; resetMs: number }
+export type RateLimitResult = {
+  ok: boolean
+  remaining: number
+  resetMs: number
+}
 
 export function createRateLimiter({
   limit,

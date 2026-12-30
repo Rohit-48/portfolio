@@ -363,34 +363,6 @@ If you tell me what you're exposing (Grafana? Immich? Home Assistant? SSH?), I c
 
 ---
 
-## Gallery/Other Images (3 Total)
-
-### 1. Fastfetch
-
-- **Source:** `/images/gallery/fastfetch-ss.png`
-- **Alt:** Fastfetch System Information
-- **Description:** A fast and minimal system information tool
-- **Category:** Terminal
-- **Span:** col-span-2 row-span-2
-
-### 2. Neovim
-
-- **Source:** `/images/gallery/nvim.png`
-- **Alt:** Neovim Configuration
-- **Description:** A modern text editor
-- **Category:** Editor
-- **Span:** col-span-2 row-span-2
-
-### 3. 3 Apps in 1
-
-- **Source:** `/images/gallery/ss-3apps.png`
-- **Alt:** 3 Apps in 1
-- **Description:** A screenshot of 3 apps in 1
-- **Category:** Desktop
-- **Span:** col-span-2 row-span-2
-
----
-
 ## Technical Configuration
 
 ### Tech Stack
@@ -437,7 +409,7 @@ portfolio/
 │   ├── social.ts          # Social links
 │   ├── profile.ts         # Profile info
 │   ├── blog.ts            # Blog metadata
-│   └── other.ts           # Gallery images
+│   └── stream.ts          # Streaming links and gallery art
 ├── lib/                   # Utility functions
 ├── types/                 # TypeScript types
 ├── public/                # Static assets

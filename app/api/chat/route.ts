@@ -23,9 +23,7 @@ const MAX_CHARS = 500
 const limiter = createRateLimiter({ limit: 12, windowMs: 10 * 60 * 1000 })
 
 function textOf(m: UIMessage) {
-  return m.parts
-    .map((p) => (p.type === 'text' ? p.text : ''))
-    .join('')
+  return m.parts.map((p) => (p.type === 'text' ? p.text : '')).join('')
 }
 
 function json(status: number, error: string, headers?: HeadersInit) {
@@ -69,8 +67,17 @@ export async function POST(req: Request) {
     maxOutputTokens: 500,
     temperature: 0.4,
     onError: ({ error }) => {
-      const e = error as { name?: string; message?: string; statusCode?: number }
-      console.error('chat: model error', e?.name, e?.statusCode ?? '', e?.message)
+      const e = error as {
+        name?: string
+        message?: string
+        statusCode?: number
+      }
+      console.error(
+        'chat: model error',
+        e?.name,
+        e?.statusCode ?? '',
+        e?.message,
+      )
     },
   })
 

@@ -12,7 +12,15 @@ type ArtCarouselProps = {
   interval?: number
 }
 
-const FRAME_TONES = ['bg-pink', 'bg-cyan', 'bg-sun', 'bg-lime', 'bg-lilac', 'bg-mint', 'bg-orange']
+const FRAME_TONES = [
+  'bg-pink',
+  'bg-cyan',
+  'bg-sun',
+  'bg-lime',
+  'bg-lilac',
+  'bg-mint',
+  'bg-orange',
+]
 
 /** shortest signed distance from `active` to `i` on a ring of `n` */
 function ringOffset(i: number, active: number, n: number) {
@@ -67,8 +75,7 @@ export function ArtCarousel({ shots, interval = 4500 }: ArtCarouselProps) {
         const before = prevOffsets.current?.[i]
         // first paint, reduced motion, or a card wrapping round the back of
         // the ring: snap instead of swooping across the stage.
-        const snap =
-          before === undefined || reduced || Math.abs(before - d) > 2
+        const snap = before === undefined || reduced || Math.abs(before - d) > 2
         if (snap) gsap.set(card, vars)
         else gsap.to(card, { ...vars, duration: 0.75, ease: 'back.out(1.4)' })
       })
@@ -133,7 +140,7 @@ export function ArtCarousel({ shots, interval = 4500 }: ArtCarouselProps) {
       className="focus-visible:outline-ink rounded-lg outline-offset-4 focus-visible:outline-2"
     >
       <ul
-        className="relative h-[360px] touch-pan-y select-none overflow-hidden md:h-[440px]"
+        className="relative h-[360px] touch-pan-y overflow-hidden select-none md:h-[440px]"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (drag.current = null)}
@@ -161,7 +168,9 @@ export function ArtCarousel({ shots, interval = 4500 }: ArtCarouselProps) {
                 className={cn(
                   'border-ink shadow-hard block w-full overflow-hidden rounded-xl border-[3px] p-2 text-left',
                   FRAME_TONES[i % FRAME_TONES.length],
-                  offset === 0 ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer',
+                  offset === 0
+                    ? 'cursor-grab active:cursor-grabbing'
+                    : 'cursor-pointer',
                 )}
               >
                 <span className="border-ink relative block aspect-[4/5] overflow-hidden rounded-lg border-[3px]">
@@ -195,7 +204,11 @@ export function ArtCarousel({ shots, interval = 4500 }: ArtCarouselProps) {
           ◀ prev
         </button>
 
-        <div className="flex items-center gap-2" role="group" aria-label="Choose a picture">
+        <div
+          className="flex items-center gap-2"
+          role="group"
+          aria-label="Choose a picture"
+        >
           {shots.map((shot, i) => (
             <button
               key={shot.src}

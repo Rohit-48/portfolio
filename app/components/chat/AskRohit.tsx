@@ -103,8 +103,19 @@ export function AskRohit() {
       if (!window.matchMedia(MOTION_OK).matches) return
       gsap.fromTo(
         panel.current,
-        { scale: 0.6, autoAlpha: 0, rotation: -4, transformOrigin: '100% 100%' },
-        { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.45, ease: 'back.out(1.7)' },
+        {
+          scale: 0.6,
+          autoAlpha: 0,
+          rotation: -4,
+          transformOrigin: '100% 100%',
+        },
+        {
+          scale: 1,
+          autoAlpha: 1,
+          rotation: 0,
+          duration: 0.45,
+          ease: 'back.out(1.7)',
+        },
       )
     },
     { dependencies: [open] },
@@ -118,7 +129,11 @@ export function AskRohit() {
     const bubbles = el.querySelectorAll('[data-bubble]')
     const lastBubble = bubbles[bubbles.length - 1]
     if (lastBubble && window.matchMedia(MOTION_OK).matches)
-      gsap.fromTo(lastBubble, { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3 })
+      gsap.fromTo(
+        lastBubble,
+        { y: 8, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.3 },
+      )
   }, [messages.length])
 
   useEffect(() => {
@@ -216,8 +231,8 @@ export function AskRohit() {
 
             {error && (
               <div className="border-ink bg-orange/40 self-start rounded-lg border-2 px-3 py-2 text-xs">
-                The bot tripped (it may be busy or you hit the limit). Try
-                again in a bit, or use the{' '}
+                The bot tripped (it may be busy or you hit the limit). Try again
+                in a bit, or use the{' '}
                 <a href="/contact" className="font-bold underline">
                   contact page
                 </a>

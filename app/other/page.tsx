@@ -144,7 +144,7 @@ export default function Other() {
             href={STREAM.valorant.trackerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-ink mt-auto font-mono text-sm font-bold underline decoration-2 underline-offset-4 hover:decoration-pink"
+            className="text-ink hover:decoration-pink mt-auto font-mono text-sm font-bold underline decoration-2 underline-offset-4"
           >
             ranks &amp; stats on tracker.gg ↗
           </a>

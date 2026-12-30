@@ -15,7 +15,9 @@ export const chatTools = {
         .string()
         .max(60)
         .optional()
-        .describe('A technology or keyword, e.g. "three.js" or "rust". Leave empty for all.'),
+        .describe(
+          'A technology or keyword, e.g. "three.js" or "rust". Leave empty for all.',
+        ),
     }),
     execute: async ({ query }) => {
       const q = query?.trim().toLowerCase()
@@ -58,7 +60,8 @@ export const chatTools = {
   }),
 
   getResume: tool({
-    description: "Link to Rohit's resume PDF. Use when someone asks for his CV or resume.",
+    description:
+      "Link to Rohit's resume PDF. Use when someone asks for his CV or resume.",
     inputSchema: z.object({}),
     execute: async () => ({ url: RESUME_URL }),
   }),
