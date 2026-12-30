@@ -1,6 +1,7 @@
 import { getPostBySlug } from '@/lib/posts'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import rehypeHighlight from 'rehype-highlight'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, Calendar, Clock } from 'lucide-react'
 import { ShareButton } from '@/app/components/ShareButton'
@@ -186,6 +187,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   // blockDangerousJS: true — blocks eval, Function, process, require, etc. (default in v6)
                   blockJS: true,
                   blockDangerousJS: true,
+                  // adds the hljs-* classes styled in globals.css
+                  mdxOptions: { rehypePlugins: [rehypeHighlight] },
                 }}
                 components={{
                   h1: (props: ComponentPropsWithoutRef<'h1'>) => (
